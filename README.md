@@ -204,7 +204,6 @@ npm install git+ssh://git@github.com/organisasi-anda/gunits-satuan.git#v1.0.1
 ## Catatan cakupan v1
 
 - Fokus v1: penandaan satuan, resolusi `unit_id`, dan `isEquivalent`.
-- `convert()` **belum tersedia** di v1 (direncanakan untuk fase v2) dan tidak dipaksa masuk ke `<g-units>`.
 - `ppm` sengaja tetap alias `MG_PER_L` (setara) agar bug CRM `mg/L` vs parameter `ppm` tidak berulang.
 
 

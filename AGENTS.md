@@ -10,7 +10,7 @@ Dokumen ini adalah pedoman wajib bagi *coding agent* dan developer saat mengemba
 - **Identitas `unit_id` Kanonik:** Pengenal satuan wajib menggunakan string `code` permanen berhuruf kapital (misal `"MILLILITER"`, `"MG_PER_L"`, `"CELSIUS"`, `"KELVIN"`). Dilarang menggunakan ID integer *auto-increment* atau membandingkan simbol *lowercase* secara langsung karena berisiko bentrok (misal `K` Kelvin vs `k` pada `kPa`).
 - **Satu Sumber Kebenaran (`units.json`):** Kamus inti dan seluruh `aliases` disimpan terpusat di `src/data/units.json`. Kesetaraan satuan (`isEquivalent`) **wajib** diturunkan dari properti `aliases` pada kamus tersebut—dilarang melakukan *hardcode* grup kesetaraan di dalam kode layanan atau komponen.
 - **Ekstensi Modular:** Satuan khusus domain tertentu yang tidak bersifat umum didaftarkan secara *runtime* melalui `registerUnits()`, dan setiap input dapat membatasi pilihannya lewat atribut `gunit-categories`.
-- **Cakupan Rilis v1:** Rilis v1 berfokus pada penandaan (*tagging*), resolusi `unit_id`, dan validasi kesetaraan (`isEquivalent`). Fungsi konversi matematis (`convert()`) berada di fase lanjutan (v2) dan tidak boleh dipaksa masuk ke logika komponen UI `<g-units>`.
+- **Cakupan Rilis v1:** Rilis v1 berfokus pada penandaan (*tagging*), resolusi `unit_id`, dan validasi kesetaraan (`isEquivalent`).
 
 ---
 
