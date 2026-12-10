@@ -63,3 +63,7 @@ npm install
 npm run build   # ESM + IIFE
 npm test
 ```
+
+## License
+
+MIT
