@@ -1,0 +1,58 @@
+{
+  "name": "gunits",
+  "version": "1.0.0",
+  "description": "Universal framework-agnostic unit tagging library with <g-units> Web Component for Laravel + Inertia (React)",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "units",
+    "unit-conversion",
+    "web-component",
+    "custom-element",
+    "react",
+    "inertia",
+    "laravel",
+    "metrology",
+    "calibration"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/GUnits.d.ts",
+      "import": "./dist/react/GUnits.js"
+    },
+    "./units.json": "./src/data/units.json"
+  },
+  "files": [
+    "dist",
+    "src/data/units.json",
+    "php"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "jsdom": "^25.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.9"
+  }
+}
