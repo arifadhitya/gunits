@@ -159,4 +159,21 @@ describe('<g-units>', () => {
     expect(tokens[0].unit_id).toBe('MEGAOHM');
     expect(tokens[0].raw).toBe('18 MΩ');
   });
+
+  it('sorotan pemicu = lasso substring (bukan seluruh input) + dropdown menempel', () => {
+    const el = createEl({ 'gunits-json': '' });
+    typeInto(lastInput(el), '2 @');
+
+    const lasso = el.shadowRoot!.querySelector('.trigger-lasso');
+    expect(lasso?.classList.contains('is-open')).toBe(true);
+    // tidak lagi memakai highlight seluruh input lama
+    expect(el.shadowRoot!.querySelector('.trigger-active')).toBeNull();
+
+    const dropdown = el.shadowRoot!.querySelector<HTMLElement>('.dropdown');
+    expect(dropdown?.classList.contains('open')).toBe(true);
+    expect(dropdown?.style.top).not.toBe('');
+
+    press(lastInput(el), 'Enter');
+    expect(el.shadowRoot!.querySelector('.trigger-lasso')?.classList.contains('is-open')).toBe(false);
+  });
 });

@@ -38,6 +38,9 @@ export class GUnitsElement extends HTMLElementBase {
   private highlightedIndex = 0;
   private shadow!: ShadowRoot;
   private hiddenInput: HTMLInputElement | null = null;
+  private activeInputEl: HTMLInputElement | null = null;
+  private triggerStart = -1;
+  private triggerRect: { left: number; top: number; width: number; height: number } | null = null;
 
   static get observedAttributes(): string[] {
     return [
@@ -265,8 +268,9 @@ export class GUnitsElement extends HTMLElementBase {
       this.highlightedIndex = 0;
       this.suggestions = searchUnits(query, this.categories);
 
-      this.clearTriggerHighlight();
-      inputEl.classList.add('trigger-active');
+      this.activeInputEl = inputEl;
+      this.triggerStart = numberStart;
+      this.positionTrigger();
       this.renderDropdown();
     } else {
       this.closeSuggestions();
@@ -402,7 +406,10 @@ export class GUnitsElement extends HTMLElementBase {
     this.activeTriggerIndex = -1;
     this.activeSegmentIndex = -1;
     this.highlightedIndex = 0;
-    this.clearTriggerHighlight();
+    this.activeInputEl = null;
+    this.triggerStart = -1;
+    this.triggerRect = null;
+    this.hideTrigger();
     const dropdown = this.shadow.querySelector('.dropdown');
     if (dropdown) {
       dropdown.innerHTML = '';
@@ -410,14 +417,58 @@ export class GUnitsElement extends HTMLElementBase {
     }
   }
 
-  private clearTriggerHighlight(): void {
-    this.shadow
-      .querySelectorAll('.trigger-active')
-      .forEach((el) => el.classList.remove('trigger-active'));
+  private hideTrigger(): void {
+    const lasso = this.shadow.querySelector('.trigger-lasso');
+    if (lasso) lasso.classList.remove('is-open');
+  }
+
+  private measureWidth(text: string, inputEl: HTMLInputElement): number {
+    if (!text) return 0;
+    const cs = window.getComputedStyle(inputEl);
+    const measure = document.createElement('span');
+    measure.style.cssText =
+      'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;pointer-events:none;';
+    measure.style.fontFamily = cs.fontFamily;
+    measure.style.fontSize = cs.fontSize;
+    measure.style.fontWeight = cs.fontWeight;
+    measure.style.letterSpacing = cs.letterSpacing;
+    measure.textContent = text;
+    this.shadow.appendChild(measure);
+    const width = measure.getBoundingClientRect().width || measure.offsetWidth || 0;
+    measure.remove();
+    return width;
+  }
+
+  private positionTrigger(): void {
+    const lasso = this.shadow.querySelector<HTMLElement>('.trigger-lasso');
+    const input = this.activeInputEl;
+    if (!lasso || !input || this.triggerStart < 0) return;
+
+    const value = input.value;
+    if (this.triggerStart > value.length) {
+      this.hideTrigger();
+      return;
+    }
+
+    const hostRect = this.getBoundingClientRect();
+    const inputRect = input.getBoundingClientRect();
+    const baseLeft = inputRect.left - hostRect.left;
+    const baseTop = inputRect.top - hostRect.top;
+    const beforeWidth = this.measureWidth(value.slice(0, this.triggerStart), input);
+    const triggerWidth = Math.max(this.measureWidth(value.slice(this.triggerStart), input), 6);
+    const height = inputRect.height || 20;
+
+    lasso.style.left = `${baseLeft + beforeWidth}px`;
+    lasso.style.top = `${baseTop}px`;
+    lasso.style.width = `${triggerWidth}px`;
+    lasso.style.height = `${height}px`;
+    lasso.classList.add('is-open');
+
+    this.triggerRect = { left: baseLeft + beforeWidth, top: baseTop, width: triggerWidth, height };
   }
 
   private renderDropdown(): void {
-    const dropdown = this.shadow.querySelector('.dropdown');
+    const dropdown = this.shadow.querySelector<HTMLElement>('.dropdown');
     if (!dropdown) return;
 
     if (!this.suggestions.length) {
@@ -428,6 +479,14 @@ export class GUnitsElement extends HTMLElementBase {
 
     dropdown.classList.add('open');
     const num = this.activeNumber.replace(',', '.');
+    if (this.triggerRect) {
+      const hostWidth = this.getBoundingClientRect().width || 320;
+      const ddWidth = Math.min(320, Math.max(220, hostWidth));
+      const left = Math.max(0, Math.min(this.triggerRect.left, hostWidth - ddWidth));
+      dropdown.style.left = `${left}px`;
+      dropdown.style.top = `${this.triggerRect.top + this.triggerRect.height + 4}px`;
+      dropdown.style.width = `${ddWidth}px`;
+    }
     const head = `<div class="dropdown-head"><span>Saran Satuan (${this.suggestions.length})</span><span>Enter / Tab pilih</span></div>`;
     dropdown.innerHTML =
       head +
@@ -492,13 +551,15 @@ export class GUnitsElement extends HTMLElementBase {
         font-size: 14px; padding: 0; background: transparent;
         border-radius: 3px; box-sizing: border-box;
       }
-      .seg-input.trigger-active {
-        background: rgba(59,130,246,0.14);
+      .trigger-lasso {
+        position: absolute; z-index: 1; display: none; pointer-events: none;
+        border-radius: 4px; background: rgba(59,130,246,0.16);
         box-shadow: inset 0 -2px 0 #3b82f6;
       }
+      .trigger-lasso.is-open { display: block; }
       .dropdown {
-        position: absolute; left: 0; right: 0; top: 100%; z-index: 50;
-        margin-top: 4px; background: #fff; border: 1px solid #cbd5e1;
+        position: absolute; left: 0; top: 0; z-index: 50;
+        min-width: 220px; max-width: 100%; background: #fff; border: 1px solid #cbd5e1;
         border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         display: none; flex-direction: column; max-height: 240px; overflow-y: auto;
       }
@@ -525,6 +586,7 @@ export class GUnitsElement extends HTMLElementBase {
     this.shadow.innerHTML = `
       <style>${this.styles()}</style>
       <div class="box" part="box"></div>
+      <span class="trigger-lasso" part="lasso"></span>
       <div class="dropdown" part="dropdown"></div>
     `;
 
