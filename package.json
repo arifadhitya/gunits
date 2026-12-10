@@ -1,7 +1,7 @@
 {
   "name": "gunits",
   "version": "1.0.0",
-  "description": "Universal framework-agnostic unit tagging library with <g-units> Web Component for Laravel + Inertia (React)",
+  "description": "Universal, framework-agnostic unit tagging library with the <g-units> Web Component — no database required",
   "type": "module",
   "license": "MIT",
   "keywords": [
