@@ -1,0 +1,186 @@
+# Panduan Penggunaan `gunits-satuan`
+
+Referensi lengkap. Untuk gambaran singkat, lihat [README](../README.md).
+
+## Instalasi
+
+```bash
+# Dari repository Git (disarankan kunci ke tag versi)
+npm install git+ssh://git@github.com/organisasi-anda/gunits-satuan.git#v1.0.0
+
+# Pengembangan lokal (folder library di samping proyek aplikasi)
+npm install ../gunits-satuan
+```
+
+`dist/` (ESM + `.d.ts`) dan `dist/gunits.global.js` (IIFE) dibangun otomatis oleh skrip `prepare`.
+
+## Elemen `<g-units>`
+
+### Atribut mode
+
+| Atribut kanonik | Alias | Output data | Tampilan |
+| :--- | :--- | :--- | :--- |
+| `gunits-text` | `mode="gunits-text"` | teks | polos |
+| `gunits-text-badge` | `mode="gunits-text-badge"` | teks | badge |
+| `gunits-json` | `mode="gunits-json"` | JSON | polos |
+| `gunits-json-badge` | `mode="gunits-json-badge"` | JSON | badge |
+
+### Multiplisitas
+
+- Default `gunits-multi` (atau `limit="gunits-multi"`): banyak pasangan angka+satuan; JSON berbentuk array.
+- `gunits-single` / `limit="gunits-single"`: maks. satu satuan; setelah terisi, `@` berikutnya menjadi teks biasa. JSON berbentuk objek tunggal atau `null`.
+
+### Bentuk keluaran JSON
+
+`multi` (array):
+
+```json
+[{ "raw": "100.52 mg/L", "value": 100.52, "unit_id": "MG_PER_L", "symbol": "mg/L" }]
+```
+
+`single` (objek tunggal, atau `null` bila dihapus):
+
+```json
+{ "raw": "90°", "value": 90, "unit_id": "DEGREE", "symbol": "°" }
+```
+
+### Event
+
+`gunits-change` (bubbles, composed) dengan `event.detail = { text, json, value }`.
+
+### API elemen
+
+```js
+el.textValue;      // string lengkap
+el.jsonValue;      // array (multi) | objek/null (single)
+el.setSegments([   // isi dari data terstruktur
+  { type: 'text', value: 'Suhu ' },
+  { type: 'token', num: '25', unitId: 'CELSIUS' },
+]);
+el.insertTextAtCaret('10 @ml');
+el.clear();
+```
+
+## Pakai per lingkungan
+
+### HTML polos (IIFE)
+
+```html
+<script src="node_modules/gunits-satuan/dist/gunits.global.js"></script>
+
+<g-units id="ukur" mode="gunits-json-badge" limit="gunits-multi"></g-units>
+
+<script>
+  document.getElementById('ukur').addEventListener('gunits-change', (e) => {
+    console.log(e.detail.text, e.detail.json);
+  });
+
+  // API core tersedia di global `GUnits`
+  console.log(GUnits.isEquivalent('mg/L', 'ppm')); // true
+</script>
+```
+
+### ESM / bundler
+
+```ts
+import 'gunits-satuan';        // mendaftarkan elemen <g-units>
+import { isEquivalent, resolveUnit } from 'gunits-satuan';
+```
+
+Cukup `import 'gunits-satuan'` sekali di entry aplikasi, lalu pakai tag `<g-units>` di template apa pun (Blade, Vue, dsb.).
+
+### React / Inertia
+
+```tsx
+import { useForm } from '@inertiajs/react';
+import { GUnits } from 'gunits-satuan/react';
+
+const { data, setData } = useForm({ nilai_standar: null as unknown });
+
+<GUnits
+  mode="json"
+  badge
+  single
+  categories={['MASS_CONCENTRATION', 'CONDUCTIVITY']}
+  onChange={(val) => setData('nilai_standar', val)}
+/>
+```
+
+## API Core
+
+```ts
+import {
+  resolveUnit,      // "ml" -> UnitDef | null
+  isEquivalent,     // ("mg/L","ppm") -> true
+  normalizeSymbol,  // "  µS/cm " -> "us/cm"
+  searchUnits,      // (query, categories?) -> UnitDef[]
+  registerUnits,    // daftarkan satuan domain tambahan
+  getUnits,         // seluruh satuan (opsional per kategori)
+  getUnitByCode,    // "CELSIUS" -> UnitDef | null
+} from 'gunits-satuan';
+```
+
+`isEquivalent` **hanya** diturunkan dari `aliases` pada `units.json` (mis. `mg/L` ≡ `ppm`, `tds` ≡ `mg/L`, `µS/cm` ≡ `uS/cm`, `NTU` ≡ `FNU` ≡ `FTU`).
+
+### Ekstensi modular
+
+```ts
+import { registerUnits } from 'gunits-satuan';
+
+registerUnits([
+  {
+    code: 'CUSTOM_UNIT',
+    symbol: 'cu',
+    name: 'Custom Unit',
+    category: 'CUSTOM',
+    aliases: ['cu', 'custom'],
+    attachDirect: false,
+  },
+]);
+```
+
+## Mirror PHP (validasi backend)
+
+`php/Gunits.php` membaca `units.json` yang sama (satu sumber kebenaran):
+
+```php
+use Gunits\Gunits;
+
+$units = new Gunits();   // membaca <package>/src/data/units.json
+$valid = $units->codes();
+// Laravel: 'unit_id' => ['required', Rule::in($valid)]
+// $units->isEquivalent('mg/L', 'ppm');
+```
+
+## Demo & struktur repositori
+
+Demo: `examples/index.html` (jalankan `npm install && npm run build` lalu buka di browser).
+
+```text
+src/data/units.json          # 43 satuan, sumber kebenaran (TS & PHP)
+src/core/{types,registry}.ts
+src/element/g-units-element.ts
+src/react/GUnits.tsx         # adapter React opsional
+src/index.ts
+php/Gunits.php               # mirror backend
+examples/index.html          # demo universal (IIFE)
+test/                        # Vitest + jsdom
+```
+
+## Pengembangan & rilis
+
+```bash
+npm install
+npm run build     # tsc (ESM + d.ts) + esbuild (IIFE)
+npm test
+npm run verify:php
+
+npm version patch
+git push --follow-tags
+```
+
+## Catatan v1
+
+- Fokus v1: penandaan satuan, resolusi `unit_id`, dan `isEquivalent`.
+- `ppm` sengaja tetap alias `MG_PER_L` (setara) agar bug `mg/L` vs `ppm` tidak berulang.
+

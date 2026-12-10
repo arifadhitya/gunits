@@ -33,7 +33,8 @@
     "dist",
     "src/data/units.json",
     "php",
-    "examples"
+    "examples",
+    "docs"
   ],
   "scripts": {
     "build": "tsc && npm run build:iife",
