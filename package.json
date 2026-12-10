@@ -1,5 +1,5 @@
 {
-  "name": "gunits",
+  "name": "gunits-satuan",
   "version": "1.0.0",
   "description": "Universal, framework-agnostic unit tagging library with the <g-units> Web Component — no database required",
   "type": "module",

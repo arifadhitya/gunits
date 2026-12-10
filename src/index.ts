@@ -10,5 +10,4 @@ if (
 
 export * from './core/types';
 export * from './core/registry';
-export * from './core/convert';
 export { GUnitsElement };
