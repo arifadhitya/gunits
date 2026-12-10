@@ -36,7 +36,8 @@
   "scripts": {
     "build": "tsc",
     "prepare": "npm run build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "verify:php": "php scripts/verify-php.php"
   },
   "peerDependencies": {
     "react": ">=18.0.0"

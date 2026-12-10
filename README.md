@@ -119,6 +119,30 @@ registerUnits([
 ]);
 ```
 
+## Konversi antar-satuan (v2) — `convert()`
+
+```ts
+import { convert } from 'gunits';
+
+// linear intra-besaran
+convert(1, 'bar', 'kPa');   // 100
+convert(1, 'h', 's');       // 3600
+convert(1, 'kg', 'g');      // 1000
+
+// suhu (afin)
+convert(25, '°C', 'K');     // 298.15
+convert(212, '°F', '°C');   // 100
+
+// lintas-besaran TDS ↔ EC (butuh conversionFactor dari CoA/sertifikat)
+convert(100.52, 'mg/L', 'µS/cm', { conversionFactor: 0.481 });  // ≈ 208.98
+convert(1420, 'µS/cm', 'mg/L', { conversionFactor: 0.9732 });    // ≈ 1381.944
+```
+
+`convert()` mengembalikan `null` (disertai `console.warn`) bila satuan tak dikenal,
+kategori tidak kompatibel (mis. `bar` → `kg`), atau `conversionFactor` tidak diberikan
+untuk konversi TDS↔EC. Mirror PHP menyediakan perilaku yang sama:
+`$units->convert(1, 'bar', 'kPa')`.
+
 ## Validasi backend Laravel
 
 Gunakan mirror PHP agar `unit_id` dari payload `gunits-json` tervalidasi terhadap
@@ -172,8 +196,8 @@ npm install git+ssh://git@github.com/organisasi-anda/gunits.git#v1.0.1
 ## Catatan cakupan v1
 
 - Fokus v1: penandaan satuan, resolusi `unit_id`, dan `isEquivalent`.
-- Konversi matematis `convert(value, fromUnit, toUnit)` berada di roadmap v2 dan
-  **tidak** dipaksa masuk ke komponen UI.
+- Konversi matematis `convert(value, fromUnit, toUnit, options?)` tersedia di Core Layer (v2)
+  dan **tidak** dipaksa masuk ke komponen UI `<g-units>`.
 - Pemicu `@` pada mode `single` otomatis nonaktif setelah satu satuan terpilih,
   sehingga `@` kedua diperlakukan sebagai teks biasa (tanpa popup/error merah).
 
