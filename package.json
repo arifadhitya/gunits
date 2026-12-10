@@ -17,6 +17,8 @@
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "unpkg": "./dist/gunits.global.js",
+  "jsdelivr": "./dist/gunits.global.js",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -31,10 +33,12 @@
   "files": [
     "dist",
     "src/data/units.json",
-    "php"
+    "php",
+    "examples"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && npm run build:iife",
+    "build:iife": "esbuild src/global.ts --bundle --format=iife --outfile=dist/gunits.global.js --minify",
     "prepare": "npm run build",
     "test": "vitest run",
     "verify:php": "php scripts/verify-php.php"
@@ -49,6 +53,7 @@
   },
   "devDependencies": {
     "@types/react": "^18.3.0",
+    "esbuild": "^0.24.0",
     "@types/react-dom": "^18.3.0",
     "jsdom": "^25.0.1",
     "react": "^18.3.1",

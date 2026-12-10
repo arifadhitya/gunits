@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>gunits — Demo universal &lt;g-units&gt;</title>
+    <style>
+      :root { --math: "STIX Two Text", "Cambria Math", "Georgia", serif; }
+      body { font-family: system-ui, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; color: #0f172a; }
+      h1 { font-size: 1.35rem; }
+      h3 { margin: 0 0 6px; font-size: 0.95rem; }
+      code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+      .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 16px 0; }
+      .controls label { display: flex; flex-direction: column; font-size: 12px; gap: 4px; color: #475569; }
+      .controls button { padding: 6px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+      pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow: auto; min-height: 90px; font-size: 13px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+      th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #e2e8f0; }
+      .math { font-family: var(--math); }
+      #warn { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 10px; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>gunits · Demo universal <code>&lt;g-units&gt;</code></h1>
+    <p>
+      Halaman HTML polos (tanpa bundler/framework) memakai <code>dist/gunits.global.js</code> (build IIFE).
+      Bandingkan varian mode &amp; batas token, lalu lihat output teks/JSON di bawah.
+    </p>
+
+    <div id="warn" hidden>
+      Build belum ada. Jalankan <code>npm install</code> lalu <code>npm run build</code>, kemudian buka ulang halaman ini.
+    </div>
+
+    <section class="controls">
+      <label>Mode
+        <select id="mode">
+          <option value="gunits-json-badge">gunits-json-badge</option>
+          <option value="gunits-json">gunits-json</option>
+          <option value="gunits-text-badge">gunits-text-badge</option>
+          <option value="gunits-text">gunits-text</option>
+        </select>
+      </label>
+      <label>Limit
+        <select id="limit">
+          <option value="gunits-multi">gunits-multi</option>
+          <option value="gunits-single">gunits-single</option>
+        </select>
+      </label>
+      <button id="preset" type="button">Preset kalibrasi</button>
+      <button id="clear" type="button">Kosongkan</button>
+    </section>
+
+    <g-units id="demo" mode="gunits-json-badge" limit="gunits-multi"></g-units>
+
+    <div class="grid">
+      <div>
+        <h3>Output teks</h3>
+        <pre id="out-text">(kosong)</pre>
+      </div>
+      <div>
+        <h3>Output JSON</h3>
+        <pre id="out-json">[]</pre>
+      </div>
+    </div>
+
+    <h2>Katalog bawaan <span id="cat-count" style="font-size: 0.8rem; color: #64748b;"></span></h2>
+    <table>
+      <thead>
+        <tr><th>Simbol</th><th>Nama</th><th>Kategori</th><th>Spasi</th><th>Alias</th><th>unit_id</th></tr>
+      </thead>
+      <tbody id="cat"></tbody>
+    </table>
+
+    <script src="../dist/gunits.global.js"></script>
+    <script>
+      (function () {
+        var demo = document.getElementById('demo');
+        if (typeof window.GUnits === 'undefined') {
+          document.getElementById('warn').hidden = false;
+          return;
+        }
+
+        var outText = document.getElementById('out-text');
+        var outJson = document.getElementById('out-json');
+
+        function render(text, json) {
+          outText.textContent = text || '(kosong)';
+          outJson.textContent = JSON.stringify(json, null, 2);
+        }
+
+        demo.addEventListener('gunits-change', function (e) {
+          render(e.detail.text, e.detail.json);
+        });
+
+        var modeAttr = ['gunits-text', 'gunits-text-badge', 'gunits-json', 'gunits-json-badge'];
+        document.getElementById('mode').addEventListener('change', function (e) {
+          modeAttr.forEach(function (a) { demo.removeAttribute(a); });
+          demo.setAttribute('mode', e.target.value);
+        });
+
+        document.getElementById('limit').addEventListener('change', function (e) {
+          demo.removeAttribute('gunits-single');
+          demo.removeAttribute('gunits-multi');
+          demo.setAttribute('limit', e.target.value);
+        });
+
+        document.getElementById('preset').addEventListener('click', function () {
+          demo.setSegments([
+            { type: 'text', value: 'Buffer ' },
+            { type: 'token', num: '7', unitId: 'PH' },
+            { type: 'text', value: ' pada suhu ' },
+            { type: 'token', num: '25', unitId: 'CELSIUS' },
+            { type: 'text', value: ' dengan EC ' },
+            { type: 'token', num: '100', unitId: 'MICRO_SIEMENS_PER_CM' },
+            { type: 'text', value: ' dan TDS ' },
+            { type: 'token', num: '500', unitId: 'MG_PER_L' },
+            { type: 'text', value: '.' }
+          ]);
+        });
+
+        document.getElementById('clear').addEventListener('click', function () { demo.clear(); });
+
+        var units = window.GUnits.getUnits();
+        document.getElementById('cat').innerHTML = units
+          .map(function (u) {
+            return '<tr><td class="math">' + u.symbol + '</td><td>' + u.name + '</td><td>' + u.category +
+              '</td><td>' + (u.attachDirect ? 'menempel' : 'spasi') + '</td><td>' + u.aliases.slice(0, 4).join(', ') +
+              '</td><td><code>' + u.code + '</code></td></tr>';
+          })
+          .join('');
+        document.getElementById('cat-count').textContent = '(' + units.length + ' satuan)';
+
+        render(demo.textValue, demo.jsonValue);
+      })();
+    </script>
+  </body>
+</html>

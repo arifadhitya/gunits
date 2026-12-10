@@ -114,4 +114,49 @@ describe('<g-units>', () => {
     expect(badge?.textContent).toBe('25 °C');
     expect(el.shadowRoot!.textContent).not.toContain('CELSIUS');
   });
+
+  it('mendukung alias atribut mode/limit (gaya prototipe)', () => {
+    const el = createEl({ mode: 'gunits-json-badge', limit: 'gunits-single' });
+    typeInto(lastInput(el), '10 @ml');
+    press(lastInput(el), 'Enter');
+    expect(el.shadowRoot!.querySelector('.badge')?.textContent).toBe('10 mL');
+
+    typeInto(lastInput(el), '20 @g');
+    expect(el.shadowRoot!.querySelector('.dropdown')!.innerHTML).toBe('');
+    expect((el.jsonValue as GUnitsToken).unit_id).toBe('MILLILITER');
+  });
+
+  it('setSegments memuat token terstruktur', () => {
+    const el = createEl({ 'gunits-json-badge': '' });
+    el.setSegments([
+      { type: 'text', value: 'Suhu ' },
+      { type: 'token', num: '25', unitId: 'CELSIUS' },
+    ]);
+    expect(el.jsonValue).toEqual<GUnitsToken[]>([
+      { raw: '25 °C', value: 25, unit_id: 'CELSIUS', symbol: '°C' },
+    ]);
+    expect(el.textValue).toBe('Suhu 25 °C');
+  });
+
+  it('atomic delete maju (Delete) menghapus token berikutnya', () => {
+    const el = createEl({ 'gunits-json': '' });
+    el.setSegments([
+      { type: 'text', value: 'Nilai ' },
+      { type: 'token', num: '10', unitId: 'MILLILITER' },
+    ]);
+    const first = inputs(el)[0];
+    first.setSelectionRange(first.value.length, first.value.length);
+    press(first, 'Delete');
+    expect(el.jsonValue).toEqual([]);
+    expect(el.textValue).toBe('Nilai ');
+  });
+
+  it('mendukung satuan baru hasil pengayaan (MΩ)', () => {
+    const el = createEl({ 'gunits-json': '' });
+    typeInto(lastInput(el), '18 @mohm');
+    press(lastInput(el), 'Enter');
+    const tokens = el.jsonValue as GUnitsToken[];
+    expect(tokens[0].unit_id).toBe('MEGAOHM');
+    expect(tokens[0].raw).toBe('18 MΩ');
+  });
 });

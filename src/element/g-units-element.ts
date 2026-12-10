@@ -1,4 +1,4 @@
-import { searchUnits } from '../core/registry';
+import { getUnitByCode, searchUnits } from '../core/registry';
 import type { GUnitsToken, UnitCategory, UnitDef } from '../core/types';
 
 type TextSegment = { type: 'text'; text: string };
@@ -50,6 +50,8 @@ export class GUnitsElement extends HTMLElementBase {
       'gunit-categories',
       'placeholder',
       'name',
+      'mode',
+      'limit',
     ];
   }
 
@@ -72,16 +74,28 @@ export class GUnitsElement extends HTMLElementBase {
 
   // ---- Mode & konfigurasi -------------------------------------------------
 
+  private get modeValue(): string | null {
+    if (this.hasAttribute('gunits-json-badge')) return 'gunits-json-badge';
+    if (this.hasAttribute('gunits-json')) return 'gunits-json';
+    if (this.hasAttribute('gunits-text-badge')) return 'gunits-text-badge';
+    if (this.hasAttribute('gunits-text')) return 'gunits-text';
+    return this.getAttribute('mode');
+  }
+
   private get isJsonMode(): boolean {
-    return this.hasAttribute('gunits-json') || this.hasAttribute('gunits-json-badge');
+    const mode = this.modeValue;
+    return mode === 'gunits-json' || mode === 'gunits-json-badge';
   }
 
   private get useBadge(): boolean {
-    return this.hasAttribute('gunits-text-badge') || this.hasAttribute('gunits-json-badge');
+    const mode = this.modeValue;
+    return mode === 'gunits-text-badge' || mode === 'gunits-json-badge';
   }
 
   private get isSingle(): boolean {
-    return this.hasAttribute('gunits-single');
+    if (this.hasAttribute('gunits-single')) return true;
+    if (this.hasAttribute('gunits-multi')) return false;
+    return this.getAttribute('limit') === 'gunits-single';
   }
 
   private get categories(): UnitCategory[] | undefined {
@@ -105,6 +119,90 @@ export class GUnitsElement extends HTMLElementBase {
       .map((seg) => seg.token);
     if (this.isSingle) return tokens[0] ?? null;
     return tokens;
+  }
+
+  // ---- API programatik ----------------------------------------------------
+
+  /** Memuat isi editor dari segmen terstruktur (untuk preset/restore). */
+  public setSegments(
+    segs: Array<
+      | { type: 'text'; value: string }
+      | { type: 'token'; num: string | number; unitId?: string; unit_id?: string }
+    >
+  ): void {
+    const next: Segment[] = [];
+    for (const seg of segs) {
+      if (seg.type === 'text') {
+        next.push({ type: 'text', text: seg.value });
+        continue;
+      }
+      const code = seg.unitId ?? seg.unit_id ?? '';
+      const unit = getUnitByCode(code);
+      if (!unit) continue;
+
+      const numStr = String(seg.num).replace(',', '.');
+      const numeric = Number(numStr);
+      const space = unit.attachDirect ? '' : ' ';
+      const raw = `${numStr}${space}${unit.symbol}`;
+
+      if (this.isSingle && next.some((s) => s.type === 'token')) {
+        next.push({ type: 'text', text: raw });
+        continue;
+      }
+      next.push({
+        type: 'token',
+        attachDirect: Boolean(unit.attachDirect),
+        token: { raw, value: numeric, unit_id: unit.code, symbol: unit.symbol },
+      });
+    }
+
+    this.segments = this.normalizeSegments(next);
+    this.closeSuggestions();
+    this.render();
+    this.focusLastInput();
+    this.emitChange();
+  }
+
+  /** Mengosongkan editor. */
+  public clear(): void {
+    this.segments = [{ type: 'text', text: '' }];
+    this.closeSuggestions();
+    this.render();
+    this.focusLastInput();
+    this.emitChange();
+  }
+
+  /** Menyisipkan teks pada posisi kursor (atau di akhir bila tidak fokus). */
+  public insertTextAtCaret(text: string): void {
+    const active = this.shadow.activeElement as HTMLInputElement | null;
+    if (active && active.classList.contains('seg-input')) {
+      const idx = Number(active.dataset.index);
+      const start = active.selectionStart ?? active.value.length;
+      const end = active.selectionEnd ?? active.value.length;
+      const newValue = active.value.slice(0, start) + text + active.value.slice(end);
+      active.value = newValue;
+      const caret = start + text.length;
+      active.setSelectionRange(caret, caret);
+      this.handleTextInput(idx, newValue, active);
+      return;
+    }
+
+    const lastIdx = this.segments.length - 1;
+    const last = this.segments[lastIdx];
+    if (!last || last.type !== 'text') return;
+    const newValue = last.text + text;
+    this.segments[lastIdx] = { type: 'text', text: newValue };
+    this.render();
+    const input = this.shadow.querySelector<HTMLInputElement>(
+      `input.seg-input[data-index="${lastIdx}"]`
+    );
+    if (input) {
+      input.value = newValue;
+      input.focus();
+      const caret = newValue.length;
+      input.setSelectionRange(caret, caret);
+      this.handleTextInput(lastIdx, newValue, input);
+    }
   }
 
   private emitChange(): void {
@@ -199,6 +297,17 @@ export class GUnitsElement extends HTMLElementBase {
       if (prev && prev.type === 'token') {
         e.preventDefault();
         this.removeTokenAt(idx - 1);
+      }
+    }
+    if (
+      e.key === 'Delete' &&
+      input.selectionStart === input.value.length &&
+      input.selectionEnd === input.value.length
+    ) {
+      const next = this.segments[idx + 1];
+      if (next && next.type === 'token') {
+        e.preventDefault();
+        this.removeTokenAt(idx + 1);
       }
     }
   }
@@ -319,8 +428,11 @@ export class GUnitsElement extends HTMLElementBase {
 
     dropdown.classList.add('open');
     const num = this.activeNumber.replace(',', '.');
-    dropdown.innerHTML = this.suggestions
-      .map((u, idx) => {
+    const head = `<div class="dropdown-head"><span>Saran Satuan (${this.suggestions.length})</span><span>Enter / Tab pilih</span></div>`;
+    dropdown.innerHTML =
+      head +
+      this.suggestions
+        .map((u, idx) => {
         const space = u.attachDirect ? '' : ' ';
         const preview = `${num}${space}${u.symbol}`;
         const cls = idx === this.highlightedIndex ? 'opt active' : 'opt';
@@ -391,6 +503,12 @@ export class GUnitsElement extends HTMLElementBase {
         display: none; flex-direction: column; max-height: 240px; overflow-y: auto;
       }
       .dropdown.open { display: flex; }
+      .dropdown-head {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 6px 12px; font-size: 11px; color: #64748b; text-transform: uppercase;
+        letter-spacing: 0.04em; border-bottom: 1px solid #e2e8f0;
+        position: sticky; top: 0; background: #fff;
+      }
       .opt {
         display: flex; justify-content: space-between; align-items: center;
         gap: 12px; padding: 8px 12px; border: none; background: transparent;

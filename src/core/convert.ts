@@ -50,6 +50,20 @@ const LINEAR_FACTORS: Record<string, Record<string, number>> = {
     KGF_PER_CM2: 0.980665,
     MMHG: 0.00133322387415,
   },
+  // basis: meter
+  LENGTH: {
+    METER: 1,
+    CENTIMETER: 0.01,
+    MILLIMETER: 0.001,
+    MICROMETER: 0.000001,
+  },
+  // basis: derajat
+  ANGLE: {
+    DEGREE: 1,
+    ARCMINUTE: 1 / 60,
+    ARCSECOND: 1 / 3600,
+    RADIAN: 180 / Math.PI,
+  },
 };
 
 function warn(message: string): void {

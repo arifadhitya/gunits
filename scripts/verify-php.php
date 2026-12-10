@@ -43,6 +43,16 @@ $assert('missing factor -> null', $units->convert(1, 'mg/L', 'µS/cm') === null)
 $assert('isEquivalent mg/L = ppm', $units->isEquivalent('mg/L', 'ppm') === true);
 $assert('isEquivalent NTU = FNU', $units->isEquivalent('NTU', 'FNU') === true);
 $assert('isEquivalent mg/L != uS/cm', $units->isEquivalent('mg/L', 'µS/cm') === false);
+$assert('LENGTH 1m->cm = 100', $close($units->convert(1, 'm', 'cm'), 100));
+$assert('LENGTH 1m->mm = 1000', $close($units->convert(1, 'm', 'mm'), 1000));
+$assert('LENGTH 1000000um->m = 1', $close($units->convert(1000000, 'µm', 'm'), 1));
+$assert('ANGLE 180deg->rad ~ pi', $close($units->convert(180, 'deg', 'rad'), M_PI, 1e-6));
+$assert('ANGLE 1deg->arcmin = 60', $close($units->convert(1, 'deg', 'arcmin'), 60));
+$assert('ANGLE 1arcmin->arcsec = 60', $close($units->convert(1, 'arcmin', 'arcsec'), 60));
+$assert('catalog has 43 units', count($units->codes()) === 43);
+$assert('resolve mm -> MILLIMETER', ($units->resolve('mm')['code'] ?? null) === 'MILLIMETER');
+$assert('resolve mohm -> MEGAOHM', ($units->resolve('mohm')['code'] ?? null) === 'MEGAOHM');
+$assert('isEquivalent tds = mg/L', $units->isEquivalent('tds', 'mg/L') === true);
 
 echo PHP_EOL;
 echo $failures === 0 ? 'ALL PHP CHECKS PASSED' . PHP_EOL : $failures . ' CHECK(S) FAILED' . PHP_EOL;

@@ -19,6 +19,8 @@ export type UnitCategory =
   | 'TIME'
   | 'HUMIDITY'
   | 'PERCENTAGE'
+  | 'LENGTH'
+  | 'ANGLE'
   | 'DIMENSIONLESS'
   | (string & {});
 

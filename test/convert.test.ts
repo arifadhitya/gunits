@@ -82,3 +82,18 @@ describe('convert — guard & edge case', () => {
     expect(convert(Number.NaN, 'bar', 'kPa')).toBeNull();
   });
 });
+
+describe('convert — LENGTH & ANGLE (satuan baru)', () => {
+  it('LENGTH (m ↔ cm ↔ mm ↔ µm)', () => {
+    expect(convert(1, 'm', 'cm')).toBeCloseTo(100, 6);
+    expect(convert(1, 'm', 'mm')).toBeCloseTo(1000, 6);
+    expect(convert(1000000, 'µm', 'm')).toBeCloseTo(1, 6);
+  });
+
+  it('ANGLE (deg ↔ rad ↔ arcmin ↔ arcsec)', () => {
+    expect(convert(180, 'deg', 'rad')).toBeCloseTo(Math.PI, 6);
+    expect(convert(1, 'deg', 'arcmin')).toBeCloseTo(60, 6);
+    expect(convert(1, 'arcmin', 'arcsec')).toBeCloseTo(60, 6);
+    expect(convert(1, 'rad', 'deg')).toBeCloseTo(57.2957795, 4);
+  });
+});

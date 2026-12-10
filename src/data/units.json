@@ -4,7 +4,11 @@
     "symbol": "mg",
     "name": "Milligram",
     "category": "MASS",
-    "aliases": ["mg", "milligram"],
+    "aliases": [
+      "mg",
+      "milligram",
+      "miligram"
+    ],
     "attachDirect": false
   },
   {
@@ -12,7 +16,11 @@
     "symbol": "g",
     "name": "Gram",
     "category": "MASS",
-    "aliases": ["g", "gr", "gram"],
+    "aliases": [
+      "g",
+      "gr",
+      "gram"
+    ],
     "attachDirect": false
   },
   {
@@ -20,7 +28,10 @@
     "symbol": "kg",
     "name": "Kilogram",
     "category": "MASS",
-    "aliases": ["kg", "kilogram"],
+    "aliases": [
+      "kg",
+      "kilogram"
+    ],
     "attachDirect": false
   },
   {
@@ -28,7 +39,14 @@
     "symbol": "µL",
     "name": "Microliter",
     "category": "VOLUME",
-    "aliases": ["µL", "uL", "ul", "microliter"],
+    "aliases": [
+      "µL",
+      "uL",
+      "ul",
+      "microliter",
+      "mikroliter",
+      "µl"
+    ],
     "attachDirect": false
   },
   {
@@ -36,7 +54,13 @@
     "symbol": "mL",
     "name": "Milliliter",
     "category": "VOLUME",
-    "aliases": ["mL", "ml", "milliliter"],
+    "aliases": [
+      "mL",
+      "ml",
+      "milliliter",
+      "mililiter",
+      "cc"
+    ],
     "attachDirect": false
   },
   {
@@ -44,7 +68,11 @@
     "symbol": "L",
     "name": "Liter",
     "category": "VOLUME",
-    "aliases": ["L", "l", "liter"],
+    "aliases": [
+      "L",
+      "l",
+      "liter"
+    ],
     "attachDirect": false
   },
   {
@@ -52,7 +80,15 @@
     "symbol": "°C",
     "name": "Degree Celsius",
     "category": "TEMPERATURE",
-    "aliases": ["°C", "C", "celcius", "celsius"],
+    "aliases": [
+      "°C",
+      "C",
+      "celcius",
+      "celsius",
+      "degc",
+      "°c",
+      "suhu"
+    ],
     "attachDirect": false
   },
   {
@@ -60,7 +96,10 @@
     "symbol": "K",
     "name": "Kelvin",
     "category": "TEMPERATURE",
-    "aliases": ["K", "kelvin"],
+    "aliases": [
+      "K",
+      "kelvin"
+    ],
     "attachDirect": false
   },
   {
@@ -68,7 +107,13 @@
     "symbol": "°F",
     "name": "Degree Fahrenheit",
     "category": "TEMPERATURE",
-    "aliases": ["°F", "F", "fahrenheit"],
+    "aliases": [
+      "°F",
+      "F",
+      "fahrenheit",
+      "degf",
+      "°f"
+    ],
     "attachDirect": false
   },
   {
@@ -76,7 +121,13 @@
     "symbol": "mg/L",
     "name": "Milligram per Liter",
     "category": "MASS_CONCENTRATION",
-    "aliases": ["mg/L", "mg/l", "mgl", "ppm"],
+    "aliases": [
+      "mg/L",
+      "mg/l",
+      "mgl",
+      "ppm",
+      "tds"
+    ],
     "attachDirect": false
   },
   {
@@ -84,7 +135,15 @@
     "symbol": "µS/cm",
     "name": "Microsiemens per Centimeter",
     "category": "CONDUCTIVITY",
-    "aliases": ["µS/cm", "uS/cm", "us/cm", "microsiemens/cm"],
+    "aliases": [
+      "µS/cm",
+      "uS/cm",
+      "us/cm",
+      "microsiemens/cm",
+      "us",
+      "ec",
+      "konduktivitas"
+    ],
     "attachDirect": false
   },
   {
@@ -92,7 +151,11 @@
     "symbol": "mS/cm",
     "name": "Millisiemens per Centimeter",
     "category": "CONDUCTIVITY",
-    "aliases": ["mS/cm", "ms/cm"],
+    "aliases": [
+      "mS/cm",
+      "ms/cm",
+      "milisiemens"
+    ],
     "attachDirect": false
   },
   {
@@ -100,7 +163,9 @@
     "symbol": "bar",
     "name": "Bar",
     "category": "PRESSURE",
-    "aliases": ["bar"],
+    "aliases": [
+      "bar"
+    ],
     "attachDirect": false
   },
   {
@@ -108,7 +173,11 @@
     "symbol": "mbar",
     "name": "Millibar",
     "category": "PRESSURE",
-    "aliases": ["mbar", "millibar"],
+    "aliases": [
+      "mbar",
+      "millibar",
+      "milibar"
+    ],
     "attachDirect": false
   },
   {
@@ -116,7 +185,9 @@
     "symbol": "psi",
     "name": "Pound per Square Inch",
     "category": "PRESSURE",
-    "aliases": ["psi"],
+    "aliases": [
+      "psi"
+    ],
     "attachDirect": false
   },
   {
@@ -124,7 +195,11 @@
     "symbol": "Pa",
     "name": "Pascal",
     "category": "PRESSURE",
-    "aliases": ["Pa", "pa", "pascal"],
+    "aliases": [
+      "Pa",
+      "pa",
+      "pascal"
+    ],
     "attachDirect": false
   },
   {
@@ -132,7 +207,11 @@
     "symbol": "kPa",
     "name": "Kilopascal",
     "category": "PRESSURE",
-    "aliases": ["kPa", "kpa", "kilopascal"],
+    "aliases": [
+      "kPa",
+      "kpa",
+      "kilopascal"
+    ],
     "attachDirect": false
   },
   {
@@ -140,7 +219,11 @@
     "symbol": "MPa",
     "name": "Megapascal",
     "category": "PRESSURE",
-    "aliases": ["MPa", "mpa", "megapascal"],
+    "aliases": [
+      "MPa",
+      "mpa",
+      "megapascal"
+    ],
     "attachDirect": false
   },
   {
@@ -148,7 +231,11 @@
     "symbol": "kgf/cm²",
     "name": "Kilogram-force per Square Centimeter",
     "category": "PRESSURE",
-    "aliases": ["kgf/cm²", "kgf/cm2", "kg/cm2"],
+    "aliases": [
+      "kgf/cm²",
+      "kgf/cm2",
+      "kg/cm2"
+    ],
     "attachDirect": false
   },
   {
@@ -156,7 +243,11 @@
     "symbol": "mmHg",
     "name": "Millimeter of Mercury",
     "category": "PRESSURE",
-    "aliases": ["mmHg", "mmhg"],
+    "aliases": [
+      "mmHg",
+      "mmhg",
+      "torr"
+    ],
     "attachDirect": false
   },
   {
@@ -164,7 +255,15 @@
     "symbol": "NTU",
     "name": "Nephelometric Turbidity Unit",
     "category": "TURBIDITY",
-    "aliases": ["NTU", "ntu", "FNU", "fnu", "FTU", "ftu"],
+    "aliases": [
+      "NTU",
+      "ntu",
+      "FNU",
+      "fnu",
+      "FTU",
+      "ftu",
+      "turbidity"
+    ],
     "attachDirect": false
   },
   {
@@ -172,7 +271,11 @@
     "symbol": "nm",
     "name": "Nanometer",
     "category": "WAVELENGTH",
-    "aliases": ["nm", "nanometer"],
+    "aliases": [
+      "nm",
+      "nanometer",
+      "wavelength"
+    ],
     "attachDirect": false
   },
   {
@@ -180,7 +283,13 @@
     "symbol": "Abs",
     "name": "Absorbance",
     "category": "OPTICAL_DENSITY",
-    "aliases": ["Abs", "abs", "OD", "od"],
+    "aliases": [
+      "Abs",
+      "abs",
+      "OD",
+      "od",
+      "absorbansi"
+    ],
     "attachDirect": false
   },
   {
@@ -188,7 +297,12 @@
     "symbol": "mV",
     "name": "Millivolt",
     "category": "ELECTRIC_POTENTIAL",
-    "aliases": ["mV", "mv", "millivolt"],
+    "aliases": [
+      "mV",
+      "mv",
+      "millivolt",
+      "milivolt"
+    ],
     "attachDirect": false
   },
   {
@@ -196,7 +310,13 @@
     "symbol": "Ω",
     "name": "Ohm",
     "category": "ELECTRIC_RESISTANCE",
-    "aliases": ["Ω", "ohm", "Ohm"],
+    "aliases": [
+      "Ω",
+      "ohm",
+      "Ohm",
+      "hambatan",
+      "ω"
+    ],
     "attachDirect": false
   },
   {
@@ -204,7 +324,10 @@
     "symbol": "rpm",
     "name": "Revolutions per Minute",
     "category": "ROTATIONAL_SPEED",
-    "aliases": ["rpm", "RPM"],
+    "aliases": [
+      "rpm",
+      "RPM"
+    ],
     "attachDirect": false
   },
   {
@@ -212,7 +335,11 @@
     "symbol": "s",
     "name": "Second",
     "category": "TIME",
-    "aliases": ["s", "sec", "detik"],
+    "aliases": [
+      "s",
+      "sec",
+      "detik"
+    ],
     "attachDirect": false
   },
   {
@@ -220,7 +347,10 @@
     "symbol": "min",
     "name": "Minute",
     "category": "TIME",
-    "aliases": ["min", "menit"],
+    "aliases": [
+      "min",
+      "menit"
+    ],
     "attachDirect": false
   },
   {
@@ -228,7 +358,12 @@
     "symbol": "h",
     "name": "Hour",
     "category": "TIME",
-    "aliases": ["h", "hr", "jam"],
+    "aliases": [
+      "h",
+      "hr",
+      "jam",
+      "hour"
+    ],
     "attachDirect": false
   },
   {
@@ -236,7 +371,13 @@
     "symbol": "%RH",
     "name": "Percent Relative Humidity",
     "category": "HUMIDITY",
-    "aliases": ["%RH", "rh", "%rh"],
+    "aliases": [
+      "%RH",
+      "rh",
+      "%rh",
+      "kelembapan",
+      "humidity"
+    ],
     "attachDirect": false
   },
   {
@@ -244,15 +385,26 @@
     "symbol": "%",
     "name": "Percent",
     "category": "PERCENTAGE",
-    "aliases": ["%", "persen", "percent"],
+    "aliases": [
+      "%",
+      "persen",
+      "percent",
+      "pct"
+    ],
     "attachDirect": true
   },
   {
     "code": "DEGREE",
     "symbol": "°",
     "name": "Degree",
-    "category": "DIMENSIONLESS",
-    "aliases": ["°", "deg", "degree", "derajat"],
+    "category": "ANGLE",
+    "aliases": [
+      "°",
+      "deg",
+      "degree",
+      "derajat",
+      "sudut"
+    ],
     "attachDirect": true
   },
   {
@@ -260,7 +412,134 @@
     "symbol": "pH",
     "name": "pH",
     "category": "DIMENSIONLESS",
-    "aliases": ["pH", "ph"],
+    "aliases": [
+      "pH",
+      "ph"
+    ],
     "attachDirect": false
+  },
+  {
+    "code": "METER",
+    "symbol": "m",
+    "name": "Meter",
+    "category": "LENGTH",
+    "aliases": [
+      "m",
+      "meter"
+    ],
+    "attachDirect": false
+  },
+  {
+    "code": "CENTIMETER",
+    "symbol": "cm",
+    "name": "Centimeter",
+    "category": "LENGTH",
+    "aliases": [
+      "cm",
+      "sentimeter",
+      "centimeter"
+    ],
+    "attachDirect": false
+  },
+  {
+    "code": "MILLIMETER",
+    "symbol": "mm",
+    "name": "Millimeter",
+    "category": "LENGTH",
+    "aliases": [
+      "mm",
+      "milimeter",
+      "millimeter"
+    ],
+    "attachDirect": false
+  },
+  {
+    "code": "MICROMETER",
+    "symbol": "µm",
+    "name": "Micrometer",
+    "category": "LENGTH",
+    "aliases": [
+      "µm",
+      "um",
+      "mikrometer",
+      "micrometer"
+    ],
+    "attachDirect": false
+  },
+  {
+    "code": "MICROGRAM",
+    "symbol": "µg",
+    "name": "Microgram",
+    "category": "MASS",
+    "aliases": [
+      "µg",
+      "ug",
+      "mikrogram",
+      "microgram"
+    ],
+    "attachDirect": false
+  },
+  {
+    "code": "VOLT",
+    "symbol": "V",
+    "name": "Volt",
+    "category": "ELECTRIC_POTENTIAL",
+    "aliases": [
+      "V",
+      "v",
+      "volt"
+    ],
+    "attachDirect": false
+  },
+  {
+    "code": "MEGAOHM",
+    "symbol": "MΩ",
+    "name": "Megaohm",
+    "category": "ELECTRIC_RESISTANCE",
+    "aliases": [
+      "MΩ",
+      "mohm",
+      "mω",
+      "megaohm",
+      "MOhm"
+    ],
+    "attachDirect": false
+  },
+  {
+    "code": "RADIAN",
+    "symbol": "rad",
+    "name": "Radian",
+    "category": "ANGLE",
+    "aliases": [
+      "rad",
+      "radian"
+    ],
+    "attachDirect": false
+  },
+  {
+    "code": "ARCMINUTE",
+    "symbol": "′",
+    "name": "Arcminute",
+    "category": "ANGLE",
+    "aliases": [
+      "′",
+      "arcmin",
+      "menitbusur",
+      "'"
+    ],
+    "attachDirect": true
+  },
+  {
+    "code": "ARCSECOND",
+    "symbol": "″",
+    "name": "Arcsecond",
+    "category": "ANGLE",
+    "aliases": [
+      "″",
+      "arcsec",
+      "detikbusur",
+      "\""
+    ],
+    "attachDirect": true
   }
 ]

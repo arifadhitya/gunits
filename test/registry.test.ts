@@ -27,6 +27,17 @@ describe('resolveUnit', () => {
     expect(resolveUnit('ppm')?.code).toBe('MG_PER_L');
     expect(resolveUnit('FNU')?.code).toBe('NTU');
     expect(resolveUnit('deg')?.code).toBe('DEGREE');
+    expect(resolveUnit('mm')?.code).toBe('MILLIMETER');
+    expect(resolveUnit('µm')?.code).toBe('MICROMETER');
+    expect(resolveUnit('ug')?.code).toBe('MICROGRAM');
+    expect(resolveUnit('V')?.code).toBe('VOLT');
+    expect(resolveUnit('mohm')?.code).toBe('MEGAOHM');
+    expect(resolveUnit('rad')?.code).toBe('RADIAN');
+    expect(resolveUnit('arcmin')?.code).toBe('ARCMINUTE');
+    expect(resolveUnit('cc')?.code).toBe('MILLILITER');
+    expect(resolveUnit('tds')?.code).toBe('MG_PER_L');
+    expect(resolveUnit('torr')?.code).toBe('MMHG');
+    expect(resolveUnit('sudut')?.code).toBe('DEGREE');
     expect(resolveUnit('tidak-ada')).toBeNull();
   });
 
@@ -91,5 +102,34 @@ describe('registerUnits', () => {
     registerUnits([ppmSuspended]);
     expect(resolveUnit('ftu-test')?.code).toBe('FAKE_TEST_UNIT');
     expect(searchUnits('ftu-test')[0]?.code).toBe('FAKE_TEST_UNIT');
+  });
+});
+
+describe('kamus yang diperkaya (dari prototipe v2)', () => {
+  it('memuat 43 satuan dengan kategori LENGTH & ANGLE', () => {
+    expect((defaultUnits as UnitDef[]).length).toBe(43);
+    const codes = new Set((defaultUnits as UnitDef[]).map((u) => u.code));
+    for (const code of [
+      'METER',
+      'CENTIMETER',
+      'MILLIMETER',
+      'MICROMETER',
+      'MICROGRAM',
+      'VOLT',
+      'MEGAOHM',
+      'RADIAN',
+      'ARCMINUTE',
+      'ARCSECOND',
+    ]) {
+      expect(codes.has(code)).toBe(true);
+    }
+    expect(getUnitByCode('DEGREE')?.category).toBe('ANGLE');
+    expect(getUnitByCode('PERCENT')?.attachDirect).toBe(true);
+  });
+
+  it('menganggap tds setara mg/L (ppm tidak dipecah)', () => {
+    expect(isEquivalent('tds', 'mg/L')).toBe(true);
+    expect(isEquivalent('ppm', 'mg/L')).toBe(true);
+    expect(resolveUnit('ppm')?.code).toBe('MG_PER_L');
   });
 });
