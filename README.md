@@ -7,10 +7,8 @@ Bisa dipakai di HTML polos, Laravel Blade, React/Inertia, Vue, Svelte, atau fram
 ## Instalasi
 
 ```bash
-npm install git+ssh://git@github.com/organisasi-anda/gunits-satuan.git#v1.0.0
+npm install gunits-satuan
 ```
-
-`dist/` (ESM) dan `dist/gunits.global.js` (IIFE) dibangun otomatis saat instalasi.
 
 ## Quick start
 
