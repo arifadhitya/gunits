@@ -3,7 +3,15 @@
   "version": "1.0.0",
   "description": "Universal, framework-agnostic unit tagging library with the <g-units> Web Component — no database required",
   "type": "module",
+  "author": "Muhammad Arif Adhitya",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arifadhitya/gunits.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arifadhitya/gunits/issues"
+  },
   "keywords": [
     "units",
     "web-component",
